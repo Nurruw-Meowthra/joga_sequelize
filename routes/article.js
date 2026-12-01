@@ -8,5 +8,6 @@ router.get('/:slug', articleController.getArticleBySlug);
 router.post('/admin/article/create', articleAdminController.createArticle);
 router.get('/admin/article/edit/:id', articleAdminController.updateArticle);
 router.post('/admin/article/edit/:id', articleAdminController.updateArticle);
+router.post('/admin/article/delete/:id', articleAdminController.deleteArticle);
 
 module.exports = router;

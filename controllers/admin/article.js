@@ -25,7 +25,7 @@ const createArticle = (req, res) => {
   });
 };
 
-// Artikli muutmine (GET lugemiseks, POST salvestamiseks)
+
 const updateArticle = (req, res) => {
   if (req.method === 'GET') {
     models.Article.findByPk(req.params.id)
@@ -69,7 +69,25 @@ const updateArticle = (req, res) => {
   }
 };
 
+const deleteArticle = (req, res) => {
+  models.Article.destroy({
+    where: {
+      id: req.params.id
+    }
+  })
+  .then(deleted => {
+    if (deleted) {
+      return res.status(200).json({ message: 'Article is deleted' });
+    }
+    return res.status(404).json({ message: 'Article not found' });
+  })
+  .catch(error => {
+    return res.status(500).send(error.message);
+  });
+};
+
 module.exports = {
     createArticle,
-    updateArticle
+    updateArticle,
+    deleteArticle
 };
