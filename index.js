@@ -24,6 +24,7 @@ sequelize
 const articleRoutes = require('./routes/article');
 app.use('/', articleRoutes);
 app.use('/article', articleRoutes);
+app.use('/admin/article', articleRoutes);
 
 const authorRoutes = require('./routes/author');
 app.use('/author', authorRoutes);
