@@ -8,11 +8,14 @@ const getAllArticles = async (req, res) => {
       console.log(articles);
       return res.status(200).json(articles);
     })
-    .catch(err => {
-      console.error('Error fetching articles:', err);
-      return res.status(500).json({ error: 'An error occurred while fetching articles.' });
+    .catch(error => {
+    console.error("Täpne viga:", error);
+    return res.status(500).json({ 
+        error: "An error occurred while fetching articles.",
+        details: error.message 
     });
-};
+});
+};``
 
 // show article by that slug
 const getArticleBySlug = (req, res) => {
@@ -22,6 +25,10 @@ const getArticleBySlug = (req, res) => {
     },
     include: [{
       model: models.Author,
+    }, 
+    {
+      model: models.Tag,
+      through: {model: models.ArticleTags}
     }],
   })
     .then(article => {

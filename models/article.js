@@ -10,14 +10,17 @@ module.exports = (sequelize, DataTypes) => {
      * The `models/index` file will call this method automatically.
      */
     static associate(models) {
-      // define association here
       this.belongsTo(models.Author, {
         foreignKey: {
           name: 'AuthorId',
           field: 'author_id',
         }
       });
-    }
+      this.belongsToMany(models.Tag, {
+        foreignKey: 'article_Id',
+        through: 'ArticleTags',
+    });
+}
   }
   Article.init({
     id: {
