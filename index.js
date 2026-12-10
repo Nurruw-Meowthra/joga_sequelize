@@ -1,34 +1,22 @@
-const express = require('express');
-const app = express();
-const port = 3000;
+require("dotenv").config();
 
-app.use(express.json());
+const Application = require("./app");
+const sequelize = require("./config/database");
 
-app.use(express.urlencoded({ extended: true }));
+const startServer = async () => {
+  try {
+    await sequelize.authenticate();
+    console.log("Connected to the database.");
 
-// connect to database
-const Sequelize = require('sequelize');
-const sequelize = new Sequelize('mysql://root:qwerty@localhost:3306/joga_sequelize');
+    const application = new Application(sequelize);
+    const app = application.getApp();
 
-// test database connection
-sequelize
-    .authenticate()
-    .then(() => {
-        console.log('Connection has been established successfully.');
-    })
-    .catch(err => {
-        console.error('Unable to connect to the database:', err);
+    app.listen(3026, () => {
+      console.log("Server running on http://localhost:3026");
     });
+  } catch (error) {
+    console.error("Unable to start application:", error);
+  }
+};
 
-// using routes and controllers
-const articleRoutes = require('./routes/article');
-app.use('/', articleRoutes);
-app.use('/article', articleRoutes);
-app.use('/admin/article', articleRoutes);
-
-const authorRoutes = require('./routes/author');
-app.use('/author', authorRoutes);
-
-app.listen(port, () => {
-  console.log(`Server is running on http://localhost:${port}`);
-});
+startServer();
