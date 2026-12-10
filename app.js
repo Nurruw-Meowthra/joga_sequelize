@@ -22,6 +22,11 @@ class Application {
     }));
   }
 
+  configureErrorHandling() {
+    const errorHandler = new ErrorHandler();
+    this.app.use(errorHandler.handle);
+  }
+
   configureRoutes() {
     const articleRepository = new ArticleRepository(this.db.Article);
     const articleService = new ArticleService(articleRepository);
